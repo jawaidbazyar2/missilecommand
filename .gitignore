@@ -1,0 +1,14 @@
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+/build/
+*.o
+*.2mg
+*.SYS16
+
+# Local archive inputs and original camera file. The restored PNG is source.
+/MissileCommand.html
+/va-missile-command/
+/va-missile-command.zip
+/marquee-missile-command-original.jpg
