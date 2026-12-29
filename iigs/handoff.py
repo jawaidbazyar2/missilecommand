@@ -2,12 +2,13 @@
 import struct
 import sys
 
-from gs2debug import BP_KIND_EXEC, DEVICE_ID_ENSONIQ, MEM_ENSONIQ, MEM_MAIN, keys
+from gs2debug import BP_KIND_EXEC, MEM_ENSONIQ, MEM_MAIN, keys
 from check import check_card, labels, loaded_game, machine, run_to, snapshot
+from doc import doc_state
 
 
 def doc(c):
-    state = c.state_get(DEVICE_ID_ENSONIQ)
+    state = doc_state(c)
     # Frequency, size, control, volume, table address and resolution.
     # Accumulator phases and the instantaneous sample are not writable.
     return (state[10], [state[p:p+6] + state[p+8:p+14] for p in range(16, 16+32*24, 24)])

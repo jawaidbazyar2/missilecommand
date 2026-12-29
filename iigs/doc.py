@@ -56,10 +56,21 @@ def voice(n, divider, control):
     return pitch(kind, divider), (control & 15)*4, page
 
 
+def doc_state(c):
+    from gs2debug import DEVICE_ID_ENSONIQ, ProtocolError
+    try:
+        return c.state_get(DEVICE_ID_ENSONIQ)
+    except ProtocolError as error:
+        # Older gs2debug clients report 22, but the IIgs core registers the DOC as 21.
+        if DEVICE_ID_ENSONIQ != 22 or (error.code, error.message) != (6, "unknown device"):
+            raise
+        return c.state_get(21)
+
+
 def check_doc(c, init=False):
     import struct
-    from gs2debug import MEM_ENSONIQ, DEVICE_ID_ENSONIQ, MEM_MAIN
-    state = c.state_get(DEVICE_ID_ENSONIQ)
+    from gs2debug import MEM_ENSONIQ, MEM_MAIN
+    state = doc_state(c)
     assert state[10] == COUNT, ("DOC scan count", state[:16].hex())
     assert struct.unpack_from("<I", state, 12)[0] == int(RATE)
     if init:
